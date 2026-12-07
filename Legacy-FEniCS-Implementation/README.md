@@ -1,18 +1,31 @@
-# Numerical Experiments: Optimal Control of the Schlögl Model
+# FEniCS + FEniCS-Adjoint Implementation
 
 > **Important Version Note:** > The code in this repository was implemented using Python 3 with the legacy versions of **FEniCS** and **FEniCS-Adjoint**. It is not directly compatible with the modern FEniCSx environment. 
 > 
-> A new, more compact version of this code utilizing **FEniCSx** is currently in development. That upcoming release will also feature implementations for **time-delayed nonlocal feedback control**, which are omitted in this legacy version.
+> For a more compact version of this code utilizing **FEniCSx** navigate to `FEniCSx-Implementation/`.
 
 ## Overview
 
-This repository contains the Python code used for the numerical experiments in my Master's thesis. It focuses on the numerical solution and optimal control of reaction-diffusion systems, specifically the **1-dimensional and 2-dimensional Schlögl models**. 
+This folder contains the Python code used for the numerical experiments in my Master's thesis. It focuses on the numerical solution and optimal control of reaction-diffusion systems, specifically the **1-dimensional and 2-dimensional Schlögl models**. 
 
 The primary objective of these scripts is to manipulate traveling wave fronts—specifically stopping, generating, and turning them. The optimization routines allow for the comparison of different control strategies, including standard **L2** control costs and sparse **L2 + L1** penalty functionals.
 
 ## Theoretical Background
 
-The optimal control strategies and numerical approaches implemented in this repository are investigated in my Master's thesis. For a comprehensive list of cited papers, as well as in-depth theoretical and numerical analysis (including well-posedness and optimality conditions), please refer to the thesis:
+This code solves the optimal control problem
+$$
+\min_{u\in U_{ad}}J(y,u)=\int_0^T\int_\Omega|y-y_d|^2dxdt + \frac{\kappa}{2}\int_0^T\int_\Omega|u|^2dxdt + \frac{\mu}{2}\int_0^T\int_\Omega|u|dxdt
+$$
+subject to
+$$
+\begin{aligned}
+\frac{\partial}{\partial t}y(x,t)-\Delta y(x,t) + R(y(x,t)) &= u(x,t),\quad\text{ in }\Omega\times(0,T),\\
+\partial_\nu y(x,t) &= 0,\quad\quad\quad\text{ on }\partial\Omega\times(0,T),\\
+y(x,0)&=y_0(x),\quad\,\,\,\text{ in }\Omega.\\
+\end{aligned}
+$$
+
+The optimal control strategies and numerical approaches implemented in this repository are investigated in my Master's thesis. For a comprehensive list of cited papers, as well as in-depth theoretical and numerical analysis (including well-posedness, first order optimality conditions and sparsity results), please refer to the thesis:
 
 > Konstantinos Dimitriou (2023). *On different control strategies for optimal control problems governed by prototypical reaction-diffusion equations.* University of Bonn.
 >

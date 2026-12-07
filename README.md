@@ -1,49 +1,102 @@
-# Numerical Experiments: Optimal Control of the Schlögl Model
-
-> **Important Version Note:** > The code in this repository was implemented using Python 3 with the legacy versions of **FEniCS** and **FEniCS-Adjoint**. It is not directly compatible with the modern FEniCSx environment. 
-> 
-> A new, more compact version of this code utilizing **FEniCSx** is currently in development. That upcoming release will also feature implementations for **time-delayed nonlocal feedback control**, which are omitted in this legacy version.
-
+# Optimal Control of the Schlögl Model
 ## Overview
 
 This repository contains the Python code used for the numerical experiments in my Master's thesis. It focuses on the numerical solution and optimal control of reaction-diffusion systems, specifically the **1-dimensional and 2-dimensional Schlögl models**. 
 
 The primary objective of these scripts is to manipulate traveling wave fronts—specifically stopping, generating, and turning them. The optimization routines allow for the comparison of different control strategies, including standard **L2** control costs and sparse **L2 + L1** penalty functionals.
 
+
 ## Theoretical Background
 
-The optimal control strategies and numerical approaches implemented in this repository are investigated in my Master's thesis. For a comprehensive list of cited papers, as well as in-depth theoretical and numerical analysis (including well-posedness and optimality conditions), please refer to the thesis:
+This code solves the optimal control problem
+$$
+\min_{u\in U_{ad}}J(y,u)=\int_0^T\int_\Omega|y-y_d|^2dxdt + \frac{\kappa}{2}\int_0^T\int_\Omega|u|^2dxdt + \frac{\mu}{2}\int_0^T\int_\Omega|u|dxdt
+$$
+subject to
+$$
+\begin{aligned}
+\frac{\partial}{\partial t}y(x,t)-\Delta y(x,t) + R(y(x,t)) &= u(x,t),\quad\text{ in }\Omega\times(0,T),\\
+\partial_\nu y(x,t) &= 0,\quad\quad\quad\text{ on }\partial\Omega\times(0,T),\\
+y(x,0)&=y_0(x),\quad\,\,\,\text{ in }\Omega.\\
+\end{aligned}
+$$
+
+The optimal control strategies and numerical approaches implemented in this repository are investigated in my Master's thesis. For a comprehensive list of cited papers, as well as in-depth theoretical and numerical analysis (including well-posedness, first order optimality conditions and sparsity results), please refer to the thesis:
 
 > Konstantinos Dimitriou (2023). *On different control strategies for optimal control problems governed by prototypical reaction-diffusion equations.* University of Bonn.
 >
 > [**Read the full thesis on ResearchGate**](https://www.researchgate.net/publication/381887437_On_different_control_strategies_for_optimal_control_problems_governed_by_prototypical_reaction_diffusion_equations)
 
+## Sample plots
+### Extinguishing wave fonts in 1D
+![](FEniCSx-Implementation/sample_plots/ex2_optimal.png)
+### Generating wave fonts in 1D
+![](FEniCSx-Implementation/sample_plots/ex3_optimal.png)
+### Optimal state of turning wave font 2D
+![](FEniCSx-Implementation/sample_plots/ex6_optimal_state.gif)
+### Optimal control of turning wave font 2D
+![](FEniCSx-Implementation/sample_plots/ex6_optimal_control.gif)
+
+
 ## Repository Structure
 
-The codebase consists of 7 primary scripts. While there is some repetition between the optimal control files, they are separated by dimension and specific control objectives for clarity.
+This repository contains two implementations of the optimal control problem described above. The first is the original implementation developed for my thesis, based on the legacy FEniCS and FEniCS-Adjoint frameworks. The second is a streamlined and modular reimplementation using the modern FEniCSx and FEniCSx-Adjoint frameworks.
 
-### PDE Solvers (Uncontrolled State)
-* `Schloegl_1D.py`: Solves the baseline 1D Schlögl partial differential equation.
-* `Schloegl_2D.py`: Solves the baseline 2D Schlögl partial differential equation.
+The repository is organized as follows:
 
-### Optimal Control Scripts 1D
-* `Optimal_control_Schloegl_1D.py`: Solves the optimal control problem in the 1-dimensional setting, allowing both L2 (standard) and L1 (sparse) penalty terms in the objective functional.
-* `purely_time_dependent_controls.py`: Solves the optimal control problem utilizing **purely time-dependent controls**. *(Note: The theoretical foundation for this approach is studied in Section 2.7 of the thesis, though these specific numerical experiments were added subsequently).*
-
-### Optimal Control Scripts 2D (Wave Front Manipulation)
-These three scripts solve the optimal control problem in a 2-dimensional spatial domain, each targeting a specific wave front behavior:
-* `Extinguish_wave_fonts_2D.py`: Applies control to stop/extinguish an expanding wave front.
-* `Generate_wave_fonts_2D.py`: Applies control to an initial zero-state to generate a specific wave front pattern by the terminal time.
-* `Turning_wave_fonts_2D.py`: Applies control to continuously turn an existing wave front in a counterclockwise direction while restraining its expansion.
+```
+FEniCSx-Implementation/
+├── examples/
+│   ├── ex1_1D_simple_tanh.py
+│   ├── ex2_1D_Extinguish.py
+│   ├── ex3_1D_Generate.py
+│   ├── ex4_2D_Extinguish.py
+│   ├── ex5_2D_Generate.py
+│   ├── ex6_2D_Turning.py
+├── src/
+│   ├── config.py
+│   ├── control.py
+│   ├── plotting.py
+│   ├── solve_pde.py
+├── tests/
+│   ├── conftest.py
+│   ├── test_control.py
+│   ├── test_solve_pde.py
+├── environment.yml
+├── pyproject.toml
+├── requirements.txt
+│
+Legacy-FEniCS-Implementation/
+├── Schloegl_1D.py
+├── Schloegl_2D.py
+├── Optimal_control_Schloegl_1D.py
+├── Extinguish_wave_fonts_2D.py
+├── Generate_wave_fonts_2D.py
+├── Turning_wave_fonts_2D.py
+└── purely_time_dependent_controls.py
+```
 
 
 ## Dependencies
+For the exact dependecies also check out the `README.md` files for each version.
 
-To run these scripts, you will need the legacy FEniCS stack:
-* Python 3
-* FEniCS (version 2019.2.0 or compatible legacy version)
-* FEniCS-Adjoint (version 2019.1.0)
-* SciPy (for the L-BFGS-B optimization algorithm)
+### FEniCSx version:
+- python[version='>=3.12']
+- fenics-dolfinx=0.11
+- dolfinx-adjoint
+- scipy
+- matplotlib
+- pyvista
+- ipykernel
+- networkx
+- pygraphviz
+- pytest
+
+### Legacy FEniCS version:
+- Python 3
+- FEniCS (version 2019.2.0 or compatible legacy version)
+- FEniCS-Adjoint (version 2019.1.0)
+- SciPy 
 
 ## License and Citation
 
