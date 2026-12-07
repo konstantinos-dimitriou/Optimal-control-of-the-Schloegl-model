@@ -1,58 +1,84 @@
-## FEniCSx + FEniCSx-Adjoint Implementation
+# FEniCSx + FEniCSx-Adjoint Implementation
 
-This is a modern and updated implementation of the original legacy code. The examples follow rougly the order from the thesis, some minor adjustments may have been made to some tolerances and/or cost-terms kappa and mu.
+This is a modernized and modular reimplementation of the original code using the FEniCSx and FEniCSx-Adjoint frameworks. The examples broadly follow the order of the original numerical experiments, with some adjustments to optimization tolerances and regularization parameters $\kappa$ and $\mu$ where necessary.
 
 ## Instructions
 
-Run from `FEniCSx-Implementation/` folder:
+All commands should be executed from the `FEniCSx-Implementation/` directory.
+
+### Running the examples
+
+To run an example, run for instance:
+
 ```bash
 python -m examples.ex1_1D_simple_tanh
 ```
 
-Each example can be adjusted to use either L2-, L1- or L2+L1- cost for the control.
-To do this adjust the kappa and mu values in the example class, for L2 and L1 cost respectively.
+Each example supports different control regularization strategies: L2, L1, and combined L2 + L1 costs. These can be selected by adjusting the `kappa` and `mu` parameters in the respective example configuration. Setting either parameter to zero disables the corresponding regularization term.
 
-For the 2D examples computation times are significantly longer than for the 1D examples.
-For those one can do a first quick run on a coarser mesh with fewer maximal iterations, to see first results.
-To do this run for example from `FEniCSx-Implementation/` folder:
+### Quick runs
+
+The 2D examples are considerably more computationally expensive than their 1D counterparts. For an initial assessment, a quick run can be performed using a coarser mesh and fewer optimization iterations.
+
+For example:
+
 ```bash
 python -m examples.ex4_2D_Extinguish --quick
 ```
 
-Results will be saved to the `outputs/` folder. Both in .pvd-file format, which can for instance be visualized using ParaView,
-and for the 1D examples as .png files for the uncontrolled and optimal states and cotrols.
+### Output
+
+Results are saved in the `outputs/` directory. They include:
+
+- **PVD files:** Simulation results that can be visualized using for instance ParaView.
+- **PNG files:** For the 1D examples, visualizations of the uncontrolled and optimized states and corresponding controls.
 
 ## Tests
 
-Taylor tests (i.e. checking if the compuation of the derivate of the objective functional is correct) can
-be run for each example seperately by running the command
+### Taylor tests
+
+Each example supports a Taylor test to verify the correctness of the gradient computation for the objective functional. Run an individual test using:
+
 ```bash
 python -m examples.<example-name> --Taylor
 ```
-(Rates (expect ~2.0): ex1: 1.997, ex2: 1.893, ex3: 1.893, ex4: 2.000, ex5: 2.000, ex6: 1.876)
+The expected convergence rate is approximately 2.0. The rates obtained for the current implementation are ex1: 1.997, ex2: 1.893, ex3: 1.893, ex4: 2.000, ex5: 2.000, ex6: 1.876.
 
-For all the other tests in `tests/` folder run from the `FEniCSx-Implementation/` folder the command
+### Unit tests
+
+To run the remaining tests in the `tests/` directory:
+
 ```bash
 pytest -v
 ```
 
 ## Requirements
-Either use `environment.yml` with conda via
+
+The environment can be set up using either Conda or pip.
+
+**Conda:**
+
 ```bash
 conda env create -f environment.yml
 conda activate fenicsx-adjoint-schloegl
 ```
-Or see `requirements.txt` and use
+
+**Pip:**
+
 ```bash
 pip install -r requirements.txt
 ```
 
-## Future work
-Currently the results here are a recreation of the original results presented in the master thesis.
-Future work in this repository might include:
+For reproducibility, the specified package versions should be respected. In particular, compatibility between FEniCSx, FEniCSx-Adjoint, and their dependencies is important.
 
-- Purely time dependent cotrols.
-- Nonlocal feedback control.
-- Runtime optimization.
+## Future Work
 
-Possibly a combination with the machine learning project <project-link>, in order to solve PDEs with the use of neural networks.
+The current implementation reproduces the main numerical experiments of the original work while providing a modular basis for further development.
+
+Potential extensions include:
+
+- **Purely time-dependent controls:** Investigating control strategies without spatial dependence.
+- **Nonlocal feedback control:** Exploring feedback mechanisms.
+- **Runtime optimization:** Improving computational efficiency, particularly for the more expensive 2D simulations.
+- **Machine learning integration:** Combining the numerical solvers with the associated [neural network project](https://github.com/konstantinos-dimitriou/Neural-network-solvers-for-ODEs) to investigate neural-network-based approaches for solving PDEs.
+
