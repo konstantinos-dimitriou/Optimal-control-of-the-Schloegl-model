@@ -9,10 +9,6 @@ import pyadjoint
 import ufl
 from pyadjoint.optimization.optimization import SciPyConvergenceError
 
-import time
-
-#import cProfile, pstats
-
 from src.config import Example, SolverConfig, TimeConfig
 from src.solve_pde import PdeSetup, StateResult, build_setup, solve_state
 
@@ -221,12 +217,7 @@ def taylor_check(ex: Example, num_steps: int = 10, seed: int = 0, h_scale: float
     new_tape()
     setup = build_setup(pde)
 
-    # New
-    #init = lambda x, tt: 0.5 + 0.1 * np.sin(0.3 * x[0]) * (1.0 + tt)   # u > 0 everywhere
-    #controls = make_controls(setup, init)
-    # Old
     controls = make_controls(setup, lambda x, tt: 0.1 * np.sin(0.3 * x[0]) * (1.0 + tt))
-    
     
     forward = solve_state(setup, ex.y0, controls, record_tape=True)  # keep alive: owns the problem
     J = build_objective(setup, ex, forward.states, controls)

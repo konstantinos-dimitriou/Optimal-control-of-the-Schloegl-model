@@ -1,10 +1,3 @@
-"""Thesis Example 1: 1D Schloegl model, desired state d = 0, L2 regularisation.
-
-Run from the project root:
-    python -m examples.ex1_1D_L2            # optimize + write results
-    python -m examples.ex1_1D_L2 --taylor   # gradient check only
-"""
-
 import sys
 from pathlib import Path
 
@@ -18,9 +11,10 @@ import time
 
 
 # Note that in the master thesis the example is different form the one presented in the paper
-# See Example 1 in [Casas et al., 2013b] Casas, E., Ryll, C., and Tr¨oltzsch, F. (2013b). Sparse optimal control of the schl¨ogl
+# See Example 1 in [Casas et al., 2013b] Casas, E., Ryll, C., and Tröltzsch, F. (2013b). Sparse optimal control of the schl¨ogl
 # and fitzhugh–nagumo systems. Computational Methods in Applied Mathematics, 13.
-def y0_Casas_et_al(x):
+
+def y0_Casas_et_al(x):  # This function does not generate the results presented in the Casas, E., Ryll, C., and Tröltzsch, F. paper.
     return (
         ((0 <= x[0]) & (x[0] <= 14))
         * (-1.0 * (1 - np.cos((x[0] - 7.0 + 1.0) * np.pi / 7)))
@@ -34,7 +28,8 @@ def y0_Casas_et_al(x):
         + ((26 <= x[0]) & (x[0] <= 40))
         * (0.0625 * (1 - np.cos((x[0] - 33.0 + 1.0) * np.pi / 7)))
     )
-def y0(x):
+
+def y0(x):  # This function does generate the desired results.
     return (
         ((0 <= x[0]) & (x[0] <= 14))
         * (-0.5 * (1 - np.cos(x[0] * np.pi / 7)))
@@ -61,13 +56,14 @@ ex = Example(
         reaction=ReactionConfig(y1=0.0, y2=-1.0, y3=1.0, m=0.33333)),
     y0=y0,
     desired=desired,
-    kappa=0.5,
-    mu=0.5,
+    kappa=0.125,  # L2-cost
+    mu=0.125,     # L1-cost
     tol=1e-9,
     #eps=1e-8,
     opt_options= {"gtol": 1e-6, "maxiter": 500},
     tracking="trajectory"
 )
+
 
 if __name__ == "__main__":
     if "--taylor" in sys.argv:

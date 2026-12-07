@@ -1,10 +1,3 @@
-"""Thesis Example 1: 1D Schloegl model, desired state d = 0, L2 regularisation.
-
-Run from the project root:
-    python -m examples.ex1_1D_L2            # optimize + write results
-    python -m examples.ex1_1D_L2 --taylor   # gradient check only
-"""
-
 import sys
 from pathlib import Path
 
@@ -30,10 +23,11 @@ ex = Example(
     pde=PdeConfig(dim=1),  # defaults: [-25, 25], 500 cells, T = 40, 400 steps, y2 = 0.125
     y0=y0,
     desired=desired,
-    kappa=1.0,
-    mu=0.0,  # no L1 term
+    kappa=1.0,  # L2-cost
+    mu=0.0,     # No L1 term
     tracking="trajectory"
 )
+
 
 if __name__ == "__main__":
     if "--taylor" in sys.argv:

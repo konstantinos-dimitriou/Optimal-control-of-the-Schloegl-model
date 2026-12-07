@@ -2,7 +2,7 @@
 
     y_t - Laplace(y) + R(y) = u   in Omega x (0, T),   d_nu y = 0,   y(0) = y0
 
-Implicit Euler in time, P1 finite elements in space. Step n (n = 1..N) computes
+Implicit Euler in time, P1 finite elements in space. Step n (n = 1,...,N) computes
 y_n at t_n = t_start + n*dt and uses the control controls[n-1], i.e. the control
 value on the interval (t_{n-1}, t_n]:
 

@@ -1,0 +1,14 @@
+name: fenicsx-adjoint
+channels:
+  - conda-forge
+dependencies:
+  - python[version='>=3.12']
+  - fenics-dolfinx=0.11
+  - dolfinx-adjoint
+  - scipy
+  - matplotlib
+  - pyvista
+  - ipykernel
+  - networkx
+  - pygraphviz
+

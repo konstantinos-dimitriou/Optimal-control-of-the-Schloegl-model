@@ -10,10 +10,9 @@ from dataclasses import dataclass, field
 # Mesh specification per spatial dimension.
 #   lower / upper : corner coordinates of the (box-shaped) domain
 #   cells         : number of cells in each coordinate direction
-# 1D: interval, mesh size h = 0.1;  2D: square [0,70]^2 (thesis Example 4-6)
+# 1D: interval, mesh size h = 0.1;  2D: square [0,70]^2
 MESHES = {
     1: {"lower": (-25.0,), "upper": (25.0,), "cells": (500,)},
-    #1: {"lower": (0.0,), "upper": (40.0,), "cells": (500,)},
     2: {"lower": (0.0, 0.0), "upper": (70.0, 70.0), "cells": (140, 140)},
 }
 
@@ -21,10 +20,8 @@ MESHES = {
 @dataclass(frozen=True)
 class TimeConfig:
     t_start: float = 0.0
-    #t_end: float = 40.0
-    t_end: float = 5.0
-    #num_steps: int = 400
-    num_steps: int = 100
+    t_end: float = 40.0
+    num_steps: int = 400
 
     @property
     def dt(self) -> float:
@@ -34,11 +31,8 @@ class TimeConfig:
 @dataclass(frozen=True)
 class ReactionConfig:
     """R(y) = m(y - y1)(y - y2)(y - y3)"""
-    #y1: float = 0.0
-    #y2: float = 0.125
-    #y3: float = 1.0
     y1: float = 0.0
-    y2: float = -1.0
+    y2: float = 0.125
     y3: float = 1.0
     m: float = 1.0
 
@@ -108,7 +102,6 @@ class Example:
     eps: float = 1e-8             # smoothing of |u| ~ sqrt(u^2 + eps)
     bounds: tuple = (-100.0, 100.0)  # (lower, upper) box constraints on the control dofs
     tol: float = 1e-6             # passed to pyadjoint.minimize
-    #opt_options: dict = field(default_factory=lambda: {"gtol": 1e-3, "maxiter": 500, "disp": True})
     opt_options: dict = field(default_factory=lambda: {"gtol": 1e-4, "maxiter": 500})
     riesz: str = "l2"             # gradient representation: "l2" (Euclidean) or "L2" (function space)
     tracking: str = "trajectory" # Either trajectory or terminal

@@ -1,10 +1,3 @@
-"""Thesis Example 1: 1D Schloegl model, desired state d = 0, L2 regularisation.
-
-Run from the project root:
-    python -m examples.ex1_1D_L2            # optimize + write results
-    python -m examples.ex1_1D_L2 --taylor   # gradient check only
-"""
-
 import sys
 from pathlib import Path
 
@@ -16,9 +9,10 @@ from src.plotting import plot_1d_state_control, save_pvd
 
 import time
 
+
 def y0(x):
     return np.zeros_like(x[0])
-    
+
 
 def desired(x, t):
     return (
@@ -44,10 +38,10 @@ ex = Example(
         reaction=ReactionConfig(y1=0.0, y2=-1.0, y3=1.0, m=0.33333)),
     y0=y0,
     desired=desired,
-    kappa=0.5,
-    mu=0.5,
-    tol=1e-6,
-    opt_options= {"gtol": 1e-3, "maxiter": 500},
+    kappa=0.5,  # L2-cost
+    mu=0.5,     # L1-cost
+    tol=1e-8,
+    opt_options= {"gtol": 1e-6, "maxiter": 500},
     tracking="terminal"
 )
 
