@@ -33,7 +33,7 @@ For all the other tests in tests/ folder run from the FEniCSx-Implementation/ fo
 ## Requirements
 Either use environment.yml with conda via
     conda env create -f environment.yml
-    conda activate fenicsx-adjoint
+    conda activate fenicsx-adjoint-schloegl
 Or see requirements.txt and use
     pip install -r requirements.txt
 
