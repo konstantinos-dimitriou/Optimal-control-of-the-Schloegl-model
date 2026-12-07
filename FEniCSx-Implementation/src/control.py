@@ -61,7 +61,8 @@ def build_objective(
             y = states[n]
             d = dxa.Function(V, name=f"d_{n}")
             d.interpolate(lambda x, t=setup.times[n]: ex.desired(x, t))
-            w = 0.5 if n in (0, N) else 1.0
+            #w = 0.5 if n in (0, N) else 1.0
+            w = 0.5 if n in (n0, N) else 1.0
 
             J += (0.5 * dt * w) * dxa.assemble_scalar(
                 ufl.inner(y - d, y - d) * ufl.dx
