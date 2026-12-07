@@ -57,7 +57,6 @@ def build_objective(
         if not 0 <= n0 < N:
             raise ValueError(f"track_start_frac={ex.track_start_frac} leaves no tracking window")
         
-        #for n, y in enumerate(states):
         for n in range(n0, N + 1):
             y = states[n]
             d = dxa.Function(V, name=f"d_{n}")
@@ -88,7 +87,6 @@ def build_objective(
         if ex.mu > 0: # L1 cost
             dxL = ufl.Measure("dx", metadata={"quadrature_rule": "vertex", "quadrature_degree": 1})   # nodal rule for the L1 term
             J = J + (0.5 * ex.mu * dt) * dxa.assemble_scalar(ufl.sqrt(c**2 + ex.eps) * dxL)
-            #J = J + (0.5 * ex.mu * dt) * dxa.assemble_scalar(ufl.sqrt(c**2 + ex.eps) * ufl.dx)
     return J
 
 
@@ -105,17 +103,6 @@ class OptResult:
     converged: bool = True
     iterations: int = 0
 
-"""
-# Global iteration counter
-iteration = 0
-
-def callback(xk):
-    global iteration
-    iteration += 1
-    print(f"\rCurrent iteration: {iteration}", end="", flush=True)
-    #print(f"Current iteration: {iteration}", sep=' ', end='', flush=True)
-    #print(item, sep=' ', end='', flush=True)
-"""
 
 def run_optimization(ex: Example) -> OptResult:
     new_tape()
@@ -136,11 +123,6 @@ def run_optimization(ex: Example) -> OptResult:
     print(f"[{ex.name}] J(zero control) = {J_initial:.6e}")
 
     rf = pyadjoint.ReducedFunctional(J, [pyadjoint.Control(c, riesz_map=_riesz_map(ex)) for c in controls])
-
-    #t0 = time.perf_counter(); rf(controls)
-    #t1 = time.perf_counter(); rf.derivative()
-    #t2 = time.perf_counter()
-    #print(f"forward replay {t1 - t0:.1f}s, gradient {t2 - t1:.1f}s")
     
     # pyadjoint needs one bound entry per control (a bare (lb, ub) would only cover the first one)
     lb, ub = ex.bounds
@@ -174,28 +156,14 @@ def run_optimization(ex: Example) -> OptResult:
             c.x.array[:] = xk[k * n:(k + 1) * n]
             opt_controls.append(c)
 
-
-    #opt_controls = pyadjoint.minimize(
-    #    rf,
-    #    method="L-BFGS-B",
-    #    bounds=([lb] * N, [ub] * N),
-    #    tol=ex.tol,
-    #    options=ex.opt_options,
-    #    callback=callback
-    #)
-
     optimal = solve_state(setup, ex.y0, opt_controls, record_tape=False)
     J_optimal = float(rf(opt_controls))
     print(f"[{ex.name}] J(optimal)     = {J_optimal:.6e}  (J(zero control) = {J_initial:.6e})")
     print(f"Number of iterations = {progress['it']}, converged = {converged}")
     return OptResult(setup, initial, initial_controls, optimal, list(opt_controls),
                      J_initial, J_optimal, converged, progress["it"])
-    #print(f"[{ex.name}] J(optimal)     = {J_optimal:.6e}")
-    #print(f"Number of iterations = {iteration}")
-    #return OptResult(setup, initial, initial_controls, optimal, list(opt_controls), J_initial, J_optimal)
 
 
-# MAKE THIS A TEST
 # Gradient check
 def taylor_check(ex: Example, num_steps: int = 10, seed: int = 0, h_scale: float=1e-2) -> float:
     """Taylor test of the reduced functional on a coarse, short version of the example.
@@ -231,12 +199,11 @@ def taylor_check(ex: Example, num_steps: int = 10, seed: int = 0, h_scale: float
     for n in range(setup.num_steps):
         hn = dxa.Function(setup.V, name=f"h_{n + 1}")
         #hn.x.array[:] = rng.uniform(-1.0, 1.0, hn.x.array.shape)   # No scalling
+        # Note that the scalling is needed by for the Taylor to be able to catch
+        # our approximation of the absolute value function using sqrt(u^2 + eps).
         hn.x.array[:] = h_scale * rng.uniform(-1.0, 1.0, hn.x.array.shape)
         h.append(hn)
 
-    # New
-    #m = make_controls(setup, init)
-    # Old
     m = make_controls(setup, lambda x, tt: 0.1 * np.sin(0.3 * x[0]) * (1.0 + tt))
     rate = pyadjoint.taylor_test(Jhat, m, h)
     print(f"[taylor] convergence rate (expect ~2.0): {rate:.3f}")

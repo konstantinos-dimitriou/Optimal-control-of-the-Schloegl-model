@@ -24,8 +24,8 @@ and for the 1D examples as .png files for the uncontrolled and optimal states an
 
 Taylor tests (i.e. checking if the compuation of the derivate of the objective functional is correct) can
 be run for each example seperately by running the command
-
     python -m examples.<example-name> --Taylor
+(Rates (expect ~2.0): ex1: 1.997, ex2: 1.893, ex3: 1.893, ex4: 2.000, ex5: 2.000, ex6: 1.876)
 
 For all the other tests in tests/ folder run from the FEniCSx-Implementation/ folder the command
     pytest -v
