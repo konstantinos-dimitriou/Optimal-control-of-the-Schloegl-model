@@ -1,9 +1,11 @@
 # Optimal Control of the Schlögl Model
 ## Overview
 
-This repository contains the Python code used for the numerical experiments in my Master's thesis. It focuses on the numerical solution and optimal control of reaction-diffusion systems, specifically the **1-dimensional and 2-dimensional Schlögl models**. 
+This repository provides Python implementations for the numerical simulation and optimal control of reaction-diffusion systems, with a particular focus on the **one- and two-dimensional Schlögl models**.
 
-The primary objective of these scripts is to manipulate traveling wave fronts—specifically stopping, generating, and turning them. The optimization routines allow for the comparison of different control strategies, including standard **L2** control costs and sparse **L2 + L1** penalty functionals.
+The main applications involve the manipulation of traveling wave fronts through optimal control, including **wave extinction, generation, and turning**. Different control strategies are investigated, including standard **L2 regularization** and sparse control approaches based on combined **L2 + L1 penalty functionals**.
+
+The repository also provides implementations based on both the legacy FEniCS/FEniCS-Adjoint and the modern FEniCSx/FEniCSx-Adjoint frameworks, providing a basis for further numerical experiments and extensions.
 
 
 ## Theoretical Background
@@ -32,9 +34,9 @@ The optimal control strategies and numerical approaches implemented in this repo
 ![](FEniCSx-Implementation/sample_plots/ex2_optimal.png)
 ### Generating wave fonts in 1D
 ![](FEniCSx-Implementation/sample_plots/ex3_optimal.png)
-### Optimal state of turning wave font 2D
+### Optimal state of a turning wave font in 2D
 ![](FEniCSx-Implementation/sample_plots/ex6_optimal_state.gif)
-### Optimal control of turning wave font 2D
+### Optimal control of a turning wave font in 2D
 ![](FEniCSx-Implementation/sample_plots/ex6_optimal_control.gif)
 
 
@@ -78,7 +80,7 @@ Legacy-FEniCS-Implementation/
 
 
 ## Dependencies
-For the exact dependecies also check out the `README.md` files for each version.
+For the exact dependecies also check out the coresponding subsection for each version.
 
 ### FEniCSx version:
 - python[version='>=3.12']
